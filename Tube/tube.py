@@ -310,7 +310,7 @@ class Tube(commands.Cog):
                     mention_id = sub.get("mention", False)
                     if mention_id:
                         if mention_id == ctx.guild.id:
-                            description = f"@everyone {description}"
+                            description = f"{ctx.guild.default_role} {description}"
                         else:
                             description = f"<@&{mention_id}> {description}"
 
