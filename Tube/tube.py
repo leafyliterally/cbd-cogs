@@ -309,7 +309,11 @@ class Tube(commands.Cog):
 
                     mention_id = sub.get("mention", False)
                     if mention_id:
-                        description = f"<@&{mention_id}> {description}"
+                        if mention_id == ctx.guild.id:
+                            description = f"@everyone {description}"
+                        else:
+                            description = f"<@&{mention_id}> {description}"
+
                     mentions = discord.AllowedMentions(roles=True)
                     message = await channel.send(content=description, allowed_mentions=mentions)
                     if publish:
