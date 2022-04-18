@@ -308,13 +308,15 @@ class Tube(commands.Cog):
                                            f"\n**{entry['title'][:500]}**\n{entry['link']}")
 
                     mention_id = sub.get("mention", False)
+                    mentions = discord.AllowedMentions()
                     if mention_id:
                         if mention_id == ctx.guild.id:
                             description = f"{ctx.guild.default_role} {description}"
+                            mentions = discord.AllowedMentions(everyone=True)
                         else:
                             description = f"<@&{mention_id}> {description}"
+                            mentions = discord.AllowedMentions(roles=True)
 
-                    mentions = discord.AllowedMentions(everyone=True,roles=True)
                     message = await channel.send(content=description, allowed_mentions=mentions)
                     if publish:
                         await message.publish()
