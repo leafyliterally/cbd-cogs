@@ -31,7 +31,7 @@ TOKENIZER = re.compile(r'([^\s]+)')
 
 class Tube(commands.Cog):
     """A YouTube subscription cog
-    
+
     Thanks to mikeshardmind(Sinbad) for the RSS cog as reference"""
     has_warned_about_invalid_channels = False
     def __init__(self, bot: bot.Red):
@@ -51,17 +51,17 @@ class Tube(commands.Cog):
     @tube.command()
     async def subscribe(self, ctx: commands.Context, channelYouTube, channelDiscord: Optional[discord.TextChannel] = None, publish: Optional[bool] = False):
         """Subscribe a Discord channel to a YouTube channel
-        
+
         If no discord channel is specified, the current channel will be subscribed
-        
+
         Adding channels by name is not supported at this time. The YouTube channel ID for this can be found in channel links on videos.
-        
+
         For example, to subscribe to the channel Ctrl Shift Face, you would search YouTube for the name, then on one of the videos in the results copy the channel link. It should look like this:
         https://www.youtube.com/channel/UCKpH0CKltc73e4wh0_pgL3g
-        
+
         Now take the last part of the link as the channel ID:
         `[p]tube subscribe UCKpH0CKltc73e4wh0_pgL3g`
-        
+
         Setting the `publish` flag will cause new videos to be published to the specified channel. Using this on non-announcement channels may result in errors.
         """
         if not channelDiscord:
@@ -97,7 +97,7 @@ class Tube(commands.Cog):
     @tube.command()
     async def unsubscribe(self, ctx: commands.Context, channelYouTube, channelDiscord: Optional[discord.TextChannel] = None):
         """Unsubscribe a Discord channel from a YouTube channel
-        
+
         If no Discord channel is specified and the asAnnouncement flag not set to True, the subscription will be removed from all channels"""
         subs = await self.conf.guild(ctx.guild).subscriptions()
         unsubbed = []
@@ -121,11 +121,11 @@ class Tube(commands.Cog):
     @tube.command()
     async def customize(self, ctx: commands.Context, channelYouTube, customMessage: str = False):
         """ Add a custom message to videos from a YouTube channel
-        
+
         You can use any keys available in the RSS object in your custom message
         by surrounding the key in perecent signs, e.g.:
         [p]tube customize UCKpH0CKltc73e4wh0_pgL3g "It's ya boi %author% wish a fresh vid: %title%\\nWatch, like, subscribe, give monies, etc.
-        
+
         You can also remove customization by not specifying any message.
         """
         subs = await self.conf.guild(ctx.guild).subscriptions()
@@ -156,7 +156,7 @@ class Tube(commands.Cog):
             return
         await self.conf.guild(ctx.guild).subscriptions.set(subs)
         await ctx.send(f'Role mention {"added" if rolemention else "removed" }')
-             
+
     @commands.guild_only()
     @tube.command(name="list")
     async def showsubs(self, ctx: commands.Context):
@@ -331,9 +331,9 @@ class Tube(commands.Cog):
     @tube.command(name="setinterval", hidden=True)
     async def set_interval(self, ctx: commands.Context, interval: int):
         """Set the interval in seconds at which to check for updates
-        
+
         Very low values will probably get you rate limited
-        
+
         Default is 300 seconds (5 minutes)"""
         await self.conf.interval.set(interval)
         self.background_get_new_videos.change_interval(seconds=interval)
@@ -343,13 +343,13 @@ class Tube(commands.Cog):
     @tube.command(name="setcache", hidden=True)
     async def set_cache(self, ctx: commands.Context, size: int):
         """Set the number of video IDs to cache
-        
+
         Very low values may result in reposting of videos
-        
+
         Default is 500"""
         await self.conf.cache_size.set(size)
         await ctx.send(f"Cache size set to {await self.conf.cache_size()}")
-    
+
     async def fetch(self, session, url):
         try:
             async with session.get(url) as response:
